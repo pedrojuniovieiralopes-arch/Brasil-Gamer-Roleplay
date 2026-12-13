@@ -1,0 +1,9 @@
+{
+  "name": "Brasil Gamer Roleplay",
+  "short_name": "BGR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Central da comunidade Brasil Gamer Roleplay"
+}

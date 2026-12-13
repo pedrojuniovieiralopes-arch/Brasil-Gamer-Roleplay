@@ -1,0 +1,20 @@
+BRASIL GAMER ROLEPLAY (BGR) — PROJETO ANDROID
+
+Este pacote contém um projeto Android Studio que empacota a interface PWA enviada
+em um aplicativo Android usando WebView e arquivos locais.
+
+COMO GERAR O APK
+1. Instale o Android Studio em um computador.
+2. Abra a pasta BrasilGamerRoleplay como projeto.
+3. Aguarde o Gradle sincronizar e instale o Android SDK solicitado.
+4. No menu Build, escolha Build Bundle(s) / APK(s) > Build APK(s).
+5. O APK de teste será gerado em app/build/outputs/apk/debug/app-debug.apk.
+
+IMPORTANTE
+- Este pacote é o projeto-fonte Android, não um APK já compilado.
+- Para compilar é necessário Android Studio/Android SDK e conexão para baixar
+  os componentes Gradle/Android que ainda não estão incluídos aqui.
+- O aplicativo preserva a interface do ZIP original e salva o ID localmente.
+- O ZIP original informa que o campo de ID não conecta a um servidor GTA/RP.
+  A integração real depende da plataforma, do servidor e de uma API/método oficial.
+- Identificador Android: com.brasilgamerroleplay.bgr

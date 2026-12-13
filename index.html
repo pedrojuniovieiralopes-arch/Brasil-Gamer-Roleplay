@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Brasil Gamer Roleplay</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--gold:#e5b84b;--muted:#aab6c8;--white:#f7f8fb;--line:#26354b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b3150 0,#0b1220 48%);color:var(--white);font:16px system-ui,Arial,sans-serif}
+header{padding:30px 20px 24px;text-align:center;background:linear-gradient(140deg,#10233c,#111827 65%,#34280e);border-bottom:1px solid var(--line)}
+.logo{width:76px;height:76px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:22px;display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--gold);box-shadow:0 0 28px #e5b84b30}
+h1{margin:0;font-size:clamp(25px,6vw,38px);letter-spacing:1.5px}h1 span{color:var(--gold)}.tag{color:var(--muted);margin:8px 0 0;font-size:12px;letter-spacing:2px}
+main{max-width:760px;margin:auto;padding:18px 15px 42px}.hero{padding:22px;border-radius:20px;background:linear-gradient(135deg,#1b2b43,#111b2b);border:1px solid var(--line);margin-bottom:16px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:25px;margin:8px 0}.hero p,.muted{color:var(--muted);line-height:1.5}
+.card{background:#121e30;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;font-weight:700;margin:0 0 8px}input{width:100%;padding:14px;border-radius:11px;border:1px solid #40516a;background:#0b1422;color:white;font-size:16px;outline:none}input:focus{border-color:var(--gold)}
+button{border:0;border-radius:11px;padding:14px 16px;font-size:15px;font-weight:800;cursor:pointer}
+.primary{width:100%;margin-top:12px;background:var(--gold);color:#151515}.secondary{background:#20334e;color:white;border:1px solid #3b506d}
+.status{margin-top:12px;padding:12px;border-radius:10px;background:#0b1422;color:var(--muted);font-size:13px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:16px;border-radius:14px;background:#17263b;border:1px solid var(--line)}.tile b{display:block;margin:6px 0}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+h3{margin:0 0 12px}.list{padding-left:20px;color:var(--muted);line-height:1.7}
+footer{text-align:center;color:#7f8da2;padding:15px;font-size:12px}
+a{color:var(--gold)}.hidden{display:none}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BGR</div>
+  <h1>BRASIL GAMER <span>ROLEPLAY</span></h1>
+  <p class="tag">SUA HISTÓRIA. SUA CIDADE. SEU RP.</p>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">BEM-VINDO À CIDADE</div>
+    <h2>Entre na experiência BGR</h2>
+    <p>Central oficial da comunidade Brasil Gamer Roleplay. Salve o ID do seu servidor aqui e consulte as informações da cidade.</p>
+  </section>
+
+  <section class="card">
+    <h3>Conectar ao servidor</h3>
+    <label for="serverId">ID do servidor</label>
+    <input id="serverId" placeholder="Digite o ID quando seu servidor estiver pronto" autocomplete="off">
+    <button class="primary" id="connect">SALVAR ID DO SERVIDOR</button>
+    <div class="status" id="status" role="status">Nenhum servidor configurado. Você poderá adicionar o ID quando criar seu servidor.</div>
+  </section>
+
+  <section class="grid">
+    <div class="tile"><div>📜</div><b>Regras da cidade</b><p>Consulte as regras de convivência e roleplay.</p></div>
+    <div class="tile"><div>📰</div><b>Notícias</b><p>Novidades e comunicados da comunidade.</p></div>
+    <div class="tile"><div>🚔</div><b>Organizações</b><p>Espaço para apresentar as organizações da cidade.</p></div>
+    <div class="tile"><div>🎧</div><b>Suporte</b><p>Adicione aqui o contato oficial de atendimento.</p></div>
+  </section>
+
+  <section class="card">
+    <h3>Regras básicas</h3>
+    <ol class="list">
+      <li>Respeite todos os jogadores e a equipe.</li>
+      <li>Não use trapaças, exploits ou programas não autorizados.</li>
+      <li>Respeite as regras de roleplay da comunidade.</li>
+      <li>Evite ofensas, spam e divulgação não autorizada.</li>
+      <li>Siga sempre os comunicados oficiais da administração.</li>
+    </ol>
+    <p class="muted" style="font-size:12px">Estas são regras iniciais de exemplo. A administração deve revisar e publicar as regras oficiais do servidor.</p>
+  </section>
+
+  <section class="card">
+    <h3>Central da comunidade</h3>
+    <p class="muted">Os espaços de notícias, organizações e suporte estão preparados para receber os dados oficiais quando você criar a cidade.</p>
+    <button class="secondary" id="copy">COPIAR NOME DO SERVIDOR</button>
+    <div class="status" id="copyStatus" aria-live="polite">BRASIL GAMER ROLEPLAY</div>
+  </section>
+</main>
+<footer>BRASIL GAMER ROLEPLAY · BGR<br>Aplicativo inicial da comunidade</footer>
+<script>
+const idInput=document.getElementById('serverId');
+const statusBox=document.getElementById('status');
+try{const saved=localStorage.getItem('bgr_server_id');if(saved)idInput.value=saved;}catch(e){}
+document.getElementById('connect').addEventListener('click',()=>{
+ const id=idInput.value.trim();
+ if(!id){statusBox.textContent='Digite um ID para salvá-lo. Se ainda não criou o servidor, deixe este campo vazio.';return;}
+ try{localStorage.setItem('bgr_server_id',id);statusBox.textContent='ID salvo neste dispositivo: '+id+'. A conexão real será ativada quando a plataforma do servidor e a integração forem configuradas.';}
+ catch(e){statusBox.textContent='Não foi possível salvar neste navegador. Anote o ID para configurar depois.';}
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('BRASIL GAMER ROLEPLAY');document.getElementById('copyStatus').textContent='Nome copiado!';}
+ catch(e){document.getElementById('copyStatus').textContent='BRASIL GAMER ROLEPLAY';}
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
